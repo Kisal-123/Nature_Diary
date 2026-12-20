@@ -3,108 +3,163 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Nature Diary: [Your Title]</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600&display=swap">
+    <title>Nature Diary: Observations of Spotted Doves</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500;600;700&display=swap">
     <style>
         :root{
-            --forest:#14352A; --moss:#3F6B4F; --pond:#2F6283; --mud:#6E5E48;
-            --paper:#F4F7F2; --card:#FFFFFF; --ink:#1B2A23; --line:#D3DCD0; --soft:#E6EDE2;
+            --forest:#1B4332; --emerald:#2D6A4F; --leaf:#40916C; --mint:#D8F3DC;
+            --amber:#D97706; --sky:#0284C7; --berry:#7C3AED; --coral:#EA580C;
+            --paper:#F4F7F5; --card:#FFFFFF; --ink:#1F2937; --muted:#52606D;
+            --line:#D9E2DC; --soft:#E8F1EC;
             --serif:"Literata",Georgia,serif; --sans:"Public Sans",system-ui,sans-serif;
             --nav-h:64px;
         }
         *{box-sizing:border-box}
         html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
         body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.8 var(--serif)}
-        a{color:var(--pond)}
-        :focus-visible{outline:3px solid var(--pond);outline-offset:3px}
+        a{color:var(--emerald)}
+        :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
         @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
         /* ---------- TOP NAVIGATION ---------- */
-        .topbar{position:sticky;top:0;z-index:50;height:var(--nav-h);background:var(--forest);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+        .topbar{position:sticky;top:0;z-index:50;height:var(--nav-h);background:linear-gradient(90deg, #132A13 0%, #1B4332 60%, #2D6A4F 100%);color:#fff;box-shadow:0 4px 16px rgba(19,42,19,.24)}
         .topbar-in{max-width:1100px;height:100%;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between}
-        .brand{font:600 1.05rem var(--sans);color:#fff;text-decoration:none;letter-spacing:.01em}
-        .menu{display:flex;gap:.25rem;margin:0;padding:0;list-style:none}
-        .menu a{display:block;padding:.5rem .95rem;color:#D8E6DC;text-decoration:none;font:500 .95rem var(--sans);border-radius:6px;position:relative;transition:color .2s,background .2s}
-        .menu a:hover{color:#fff;background:rgba(255,255,255,.1)}
-        .menu a.active{color:#fff;background:var(--moss)}
-        .burger{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;font:500 .9rem var(--sans);padding:.4rem .8rem;border-radius:6px;cursor:pointer}
+        .brand{font:700 1.08rem var(--sans);color:#fff;text-decoration:none;letter-spacing:.02em}
+        .menu{display:flex;gap:.3rem;margin:0;padding:0;list-style:none}
+        .menu a{display:block;padding:.5rem .95rem;color:#E2F1E7;text-decoration:none;font:500 .94rem var(--sans);border-radius:999px;transition:color .2s,background .2s}
+        .menu a:hover{color:#fff;background:rgba(255,255,255,.14)}
+        .menu a.active{color:#132A13;background:#95D5B2;font-weight:600}
+        .burger{display:none;background:none;border:1px solid rgba(255,255,255,.45);color:#fff;font:500 .9rem var(--sans);padding:.4rem .85rem;border-radius:999px;cursor:pointer}
 
-        /* ---------- COVER (NEW MACRO HERO) ---------- */
+        /* ---------- COVER WITH HERO IMAGE ---------- */
         .cover{
+            position:relative;
+            overflow:hidden;
             color:#fff;
-            padding:8rem 1.5rem 9rem;
-            min-height:75vh;
+            padding:6.5rem 1.5rem 7rem;
+            min-height:68vh;
             display:flex;
             align-items:center;
-            position:relative;
-            /* Adjusted dark gradient to pair beautifully with the rich greens of the frog image */
-            background: linear-gradient(180deg, rgba(8, 28, 20, 0.75) 0%, rgba(8, 28, 20, 0.4) 50%, rgba(5, 18, 12, 0.95) 100%),
-                        url('frog-hero.jpg') no-repeat center center;
-            background-size:cover;
-            background-attachment:scroll;
+            background:var(--forest);
         }
-        @media(min-width:1024px){
-            .cover{background-attachment:fixed;}
+        .cover-bg{
+            position:absolute;
+            inset:0;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            object-position:center 60%;
+            transform:scale(1);
+            transform-origin:center 60%;
+            transition:transform .8s cubic-bezier(.22,1,.36,1), filter .8s ease;
+            z-index:0;
+            pointer-events:none;
         }
-        .cover-in{max-width:900px;margin:0 auto;width:100%;z-index:2;text-shadow: 0 3px 8px rgba(0,0,0,0.6);}
-        .kicker{font:600 1.05rem var(--sans);color:#83C598;margin:0 0 1rem;letter-spacing:0.06em;text-transform:uppercase}
-        .cover h1{font:600 clamp(2.5rem,6.5vw,4.5rem)/1.15 var(--serif);margin:0 0 1rem;letter-spacing:-0.01em;}
-        .cover .sub{font:italic 1.35rem var(--serif);color:#D4E8DA;margin:0 0 3.5rem;font-weight:400}
-        .idcard{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem 2rem;border-top:1px solid rgba(255,255,255,0.2);padding-top:2rem;font-family:var(--sans)}
-        .idcard dt{font-size:.8rem;color:#83C598;margin-bottom:.2rem;text-transform:uppercase;letter-spacing:0.05em}
-        .idcard dd{margin:0;font-size:1.1rem;font-weight:500;color:#FFFFFF}
+        .cover::after{
+            content:"";
+            position:absolute;
+            inset:0;
+            background:linear-gradient(
+                145deg,
+                rgba(19,42,19,.80) 0%,
+                rgba(27,67,50,.48) 45%,
+                rgba(12,74,110,.78) 100%
+            );
+            z-index:1;
+            pointer-events:none;
+        }
+        .cover:hover .cover-bg{
+            transform:scale(1.06);
+            filter:brightness(1.06) contrast(1.04);
+        }
+        .cover-in{position:relative;z-index:2;max-width:920px;width:100%;margin:0 auto;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+        .kicker{display:inline-block;font:600 .85rem var(--sans);color:#132A13;background:#95D5B2;padding:.28rem .85rem;border-radius:999px;margin:0 0 1.2rem;letter-spacing:.06em;text-transform:uppercase;text-shadow:none}
+        .cover h1{font:600 clamp(2.2rem,5.5vw,3.9rem)/1.12 var(--serif);margin:0 0 1rem}
+        .cover .sub{font:italic 1.28rem var(--serif);color:#E8F5E9;margin:0 0 2.5rem}
+        .idcard{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem 2rem;border-top:1px solid rgba(255,255,255,.35);padding-top:1.5rem;font-family:var(--sans)}
+        .idcard dt{font-size:.78rem;color:#B7E4C7;margin-bottom:.15rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+        .idcard dd{margin:0;font-size:1.02rem;font-weight:500;line-height:1.55}
 
         /* ---------- CONTENT ---------- */
-        main{max-width:900px;margin:0 auto;padding:0 1.5rem 4rem}
+        main{max-width:940px;margin:0 auto;padding:0 1.5rem 4.5rem}
         section{padding:3.5rem 0 .5rem}
-        h2{font:600 1.9rem/1.2 var(--serif);color:var(--forest);margin:0 0 1.2rem;padding-bottom:.6rem;border-bottom:3px solid var(--moss);display:inline-block}
-        h3{font:600 1.1rem var(--sans);margin:1.8rem 0 .6rem}
+        h2{font:600 1.95rem/1.2 var(--serif);color:var(--forest);margin:0 0 1.2rem;padding-bottom:.55rem;border-bottom:4px solid var(--leaf);display:inline-block}
+        h3{font:700 1.12rem var(--sans);color:var(--emerald);margin:1.8rem 0 .7rem}
         p{margin:0 0 1rem}
         .sci{font-style:italic}
 
         /* methods grid */
         .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1.2rem 0}
-        .fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem}
-        .fact h3{margin:0 0 .3rem;color:var(--moss);font-size:.95rem}
-        .fact p{margin:0;font-size:.98rem;line-height:1.6}
+        .fact{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:1.1rem 1.25rem;box-shadow:0 4px 12px rgba(27,67,50,.05)}
+        .fact:nth-child(2n){border-top-color:var(--sky)}
+        .fact:nth-child(3n){border-top-color:var(--amber)}
+        .fact h3{margin:0 0 .35rem;color:var(--forest);font-size:.96rem}
+        .fact p{margin:0;font-size:.97rem;line-height:1.6}
+
+        /* ---------- COLORFUL WEATHER CARD ---------- */
+        .weather-panel{
+            background:linear-gradient(135deg, #0C4A6E 0%, #0284C7 55%, #0D9488 100%);
+            color:#fff;
+            border-radius:16px;
+            padding:1.5rem;
+            margin:1.5rem 0 2rem;
+            box-shadow:0 10px 26px rgba(12,74,110,.22);
+            font-family:var(--sans);
+        }
+        .w-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1.1rem;border-bottom:1px solid rgba(255,255,255,.22)}
+        .w-loc{font-size:.86rem;text-transform:uppercase;letter-spacing:.06em;color:#BAE6FD;font-weight:600}
+        .w-temp{font-size:2.9rem;font-weight:700;line-height:1.05;margin:.15rem 0}
+        .w-range{font-size:.95rem;color:#E0F2FE}
+        .w-badges{display:flex;flex-wrap:wrap;gap:.55rem}
+        .badge{padding:.35rem .8rem;border-radius:999px;font-size:.82rem;font-weight:600;background:rgba(255,255,255,.18)}
+        .badge.aqi{background:#F59E0B;color:#1F2937}
+        .badge.storm{background:#FDE047;color:#1F2937}
+        .w-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.8rem;margin-top:1.1rem}
+        .w-stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:.7rem .85rem}
+        .w-stat span{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:#E0F2FE}
+        .w-stat strong{display:block;font-size:1.08rem;margin-top:.15rem;color:#fff}
 
         /* diary entries */
-        .log{position:relative;margin:1.5rem 0;padding-left:1.8rem;border-left:3px solid var(--line)}
-        .entry{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.3rem;margin-bottom:1.2rem}
-        .entry::before{content:"";position:absolute;left:calc(-1.8rem - 9px);top:1.4rem;width:15px;height:15px;border-radius:50%;background:var(--moss);border:3px solid var(--paper)}
-        .entry h3{margin:0 0 .25rem;font-size:1.05rem}
-        .meta{font:400 .85rem var(--sans);color:var(--mud);margin:0 0 .6rem}
+        .log{position:relative;margin:1.5rem 0;padding-left:1.9rem;border-left:3px solid #95D5B2}
+        .entry{position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--emerald);border-radius:12px;padding:1.2rem 1.35rem;margin-bottom:1.25rem;box-shadow:0 4px 12px rgba(27,67,50,.05)}
+        .entry::before{content:"";position:absolute;left:calc(-1.9rem - 11px);top:1.4rem;width:16px;height:16px;border-radius:50%;background:var(--amber);border:3px solid var(--paper)}
+        .entry h3{margin:0 0 .25rem;font-size:1.08rem;color:var(--forest)}
+        .meta{font:600 .85rem var(--sans);color:var(--sky);margin:0 0 .65rem}
         .entry p:last-child{margin:0}
 
         /* table + figures */
-        .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-        table{border-collapse:collapse;width:100%;font:400 .95rem var(--sans)}
-        caption{caption-side:top;text-align:left;padding:.8rem 1rem;color:var(--mud);font-size:.88rem}
-        th,td{padding:.65rem 1rem;text-align:left;border-top:1px solid var(--line)}
-        th{background:var(--soft);font-weight:600}
-        figure{margin:1.8rem 0}
-        .ph{border:2px dashed var(--mud);border-radius:10px;padding:3rem 1rem;text-align:center;font:400 .92rem var(--sans);color:var(--mud);background:var(--card)}
-        figure img{max-width:100%;height:auto;display:block;border-radius:10px}
-        figcaption{font:400 .86rem var(--sans);color:var(--mud);margin-top:.5rem}
+        .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 4px 12px rgba(27,67,50,.05)}
+        table{border-collapse:collapse;width:100%;font:400 .94rem var(--sans)}
+        caption{caption-side:top;text-align:left;padding:.85rem 1rem;color:var(--muted);font-size:.88rem;font-weight:500}
+        th,td{padding:.75rem 1rem;text-align:left;border-top:1px solid var(--line)}
+        th{background:linear-gradient(90deg, var(--forest), var(--emerald));color:#fff;font-weight:600}
+        tbody tr:nth-child(even){background:#F8FBF9}
+        figure{margin:1.8rem 0;background:var(--card);padding:.75rem;border-radius:14px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(27,67,50,.06)}
+        figure img, figure video{max-width:100%;height:auto;display:block;border-radius:10px}
+        figcaption{font:500 .88rem var(--sans);color:var(--muted);margin-top:.65rem;padding:0 .25rem}
 
         /* conclusion + references */
-        .callout{background:var(--soft);border-left:5px solid var(--moss);border-radius:0 10px 10px 0;padding:1.2rem 1.5rem}
+        .callout{background:linear-gradient(135deg, var(--mint) 0%, #E0F2FE 100%);border-left:5px solid var(--emerald);border-radius:0 14px 14px 0;padding:1.3rem 1.5rem;color:#132A13}
         .callout p:last-child{margin:0}
         ol.refs{padding-left:1.4rem}
         ol.refs li{margin-bottom:.8rem}
 
-        footer{background:var(--forest);color:#A9CDB3;text-align:center;padding:1.5rem;font:400 .9rem var(--sans)}
-        #wc{position:fixed;right:1rem;bottom:1rem;background:var(--ink);color:#fff;font:600 .85rem var(--sans);padding:.5rem .8rem;border-radius:6px;z-index:60}
+        footer{background:linear-gradient(90deg, #132A13 0%, #1B4332 100%);color:#D8F3DC;text-align:center;padding:1.6rem;font:500 .92rem var(--sans)}
+        #wc{position:fixed;right:1rem;bottom:1rem;background:var(--forest);color:#fff;font:600 .85rem var(--sans);padding:.5rem .9rem;border-radius:999px;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.22)}
 
         /* ---------- MOBILE ---------- */
         @media(max-width:760px){
             .burger{display:block}
-            .menu{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;background:var(--forest);padding:.5rem 1rem 1rem;box-shadow:0 8px 12px rgba(0,0,0,.2)}
+            .menu{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;background:var(--forest);padding:.6rem 1rem 1rem;box-shadow:0 8px 14px rgba(0,0,0,.22)}
             .menu.open{display:flex}
-            .cover{padding:5rem 1.25rem 6rem;min-height:60vh}
+            .cover{padding:4rem 1.25rem 4.5rem;min-height:58vh}
             main{padding:0 1.25rem 3rem}
         }
-        @media print{.topbar,#wc{display:none}.cover{padding:2rem}}
+        @media print{
+            .topbar,#wc{display:none}
+            .cover,.weather-panel,th,.callout{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+            .cover{padding:2rem;min-height:auto}
+        }
     </style>
 </head>
 <body>
@@ -127,21 +182,21 @@
 
 <!-- 1. COVER PAGE -->
 <div class="cover" id="top">
+    <img class="cover-bg" src="images/pigeons-hero.jpg" alt="Pigeons foraging on a stone courtyard" fetchpriority="high" decoding="async">
     <div class="cover-in">
         <p class="kicker">ZOO 121 1.0 Ecology</p>
-        <h1>[Your title, e.g. Anuran Amphibians of Sri Lanka]</h1>
-        <p class="sub"><span class="sci">[Scientific name]</span> ([common name])</p>
+        <h1>Flock Dynamics and Foraging Behaviour</h1>
+        <p class="sub"><span class="sci">Spilopelia chinensis</span> (Spotted Dove)</p>
         <dl class="idcard">
-            <div><dt>Name</dt><dd>K.R.D.ABEYWICKRAMA</dd></div>
-            <div><dt>Index number</dt><dd>AS20250213</dd></div>
-            <div><dt>University</dt><dd>University of Sri Jayewardenepura</dd></div>
+            <div><dt>Group Members</dt><dd>K.R.D. Abeywickrama (AS20250213)<br>D.N. Abeygunasekara (AS20250139)</dd></div>
+            <div><dt>University</dt><dd>University of Sri Jayewardenapura</dd></div>
             <div><dt>Submitted</dt><dd>[Submission date]</dd></div>
         </dl>
     </div>
 </div>
 
 <main>
-    <!-- 2. ACKNOWLEDGMENT (optional: delete this whole section if not needed) -->
+    <!-- 2. ACKNOWLEDGMENT -->
     <section id="ack">
         <h2>Acknowledgment</h2>
         <p>[One or two sentences thanking your lecturer or anyone who helped you. Delete this section if you prefer.]</p>
@@ -150,44 +205,71 @@
     <!-- 3. INTRODUCTION -->
     <section id="intro">
         <h2>Introduction</h2>
-        <p>[2 to 4 sentences: what you observed, where, and why you chose it. Add one line of background with a citation, e.g. (Author, Year).]</p>
-        <p>[Your aim or question in one sentence.]</p>
+        <p>Spotted doves (<span class="sci">Spilopelia chinensis</span>) are common ground-foraging birds widely distributed across home gardens, open footpaths, and semi-urban habitats in South Asia (Cornell Lab of Ornithology, n.d.). We selected this species because a small number of birds regularly visit our observation area in Deniyaya during the morning, making it ideal for recording natural foraging behaviour without disturbing them. Studying their feeding habits alongside weather and habitat conditions helps us understand how everyday birds adapt to human-modified surroundings.</p>
+        <p>The aim of this study was to observe the foraging behaviour and activity patterns of spotted doves along a wet garden footpath and identify how their presence varies with time of day and weather conditions.</p>
     </section>
 
     <!-- 4. METHODS -->
     <section id="methods">
         <h2>Methods</h2>
         <div class="facts">
-            <div class="fact"><h3>Study site</h3><p>[Where exactly? Describe it briefly.]</p></div>
-            <div class="fact"><h3>Subject</h3><p>[Species, individual or group.]</p></div>
+            <div class="fact"><h3>Study site</h3><p>Deniyaya — wet footpath beside grass and shrubs.</p></div>
+            <div class="fact"><h3>Subject</h3><p>Spotted doves (<span class="sci">Spilopelia chinensis</span>).</p></div>
             <div class="fact"><h3>Schedule</h3><p>[How often and for how long, e.g. 20 minutes, three mornings a week.]</p></div>
-            <div class="fact"><h3>What I recorded</h3><p>[Behaviours, counts, weather, time of day.]</p></div>
-            <div class="fact"><h3>Equipment</h3><p>[Notebook, phone camera, thermometer.]</p></div>
-            <div class="fact"><h3>Experiment (if any)</h3><p>[Hypothesis, what you changed, what you kept the same, your control.]</p></div>
+            <div class="fact"><h3>What we recorded</h3><p>Date, time, weather, air quality, light level, habitat, bird count, feeding behaviour, and food items.</p></div>
+            <div class="fact"><h3>Equipment</h3><p>Notebook, phone camera (photo and video), weather app, timer.</p></div>
+            <div class="fact"><h3>Experiment (if any)</h3><p>[Hypothesis, variables, controls, or purely observational protocol.]</p></div>
         </div>
     </section>
 
     <!-- 5. RESULTS -->
     <section id="results">
         <h2>Results</h2>
-        <p>[1 or 2 sentences summarising the main pattern you found.]</p>
+        <p>Two spotted doves were observed foraging together on the ground along a wet footpath during a cloudy, humid morning with light rain. Feeding activity was focused on scattered rice grains and small items in the soil, and this species is mostly seen in the morning hours.</p>
+
+        <!-- COLORFUL WEATHER PANEL (DAY 1 - DENIYAYA) -->
+        <h3>Weather snapshot — Deniyaya (Day 1)</h3>
+        <div class="weather-panel">
+            <div class="w-top">
+                <div>
+                    <div class="w-loc">Deniyaya · Sun, 20 Dec 2026 · 10:45 am</div>
+                    <div class="w-temp">27 °C</div>
+                    <div class="w-range">Mostly cloudy · High 29 °C / Low 21 °C · RealFeel 35 °C</div>
+                </div>
+                <div class="w-badges">
+                    <span class="badge aqi">AQI 126.1 · Unhealthy for Sensitive Groups</span>
+                    <span class="badge storm">87% Storm Chance Today</span>
+                </div>
+            </div>
+            <div class="w-grid">
+                <div class="w-stat"><span>Humidity</span><strong>81%</strong></div>
+                <div class="w-stat"><span>Dew Point</span><strong>24 °C</strong></div>
+                <div class="w-stat"><span>Wind</span><strong>WNW 2.9 mph (1 Bft)</strong></div>
+                <div class="w-stat"><span>Pressure</span><strong>1013 mbar</strong></div>
+                <div class="w-stat"><span>Visibility</span><strong>5.0 mi</strong></div>
+                <div class="w-stat"><span>UV Index</span><strong>3 (Moderate)</strong></div>
+                <div class="w-stat"><span>Cloud Cover</span><strong>3%</strong></div>
+                <div class="w-stat"><span>Precipitation</span><strong>0.0</strong></div>
+            </div>
+        </div>
 
         <h3>Field log</h3>
         <div class="log">
-            <!-- Copy one <article> block for each diary entry -->
             <article class="entry">
-                <h3>Day 1</h3>
-                <p class="meta">[Date] · [Time] · [Weather] · [Temperature]</p>
-                <p>[What you saw, in your own words.]</p>
+                <h3>Day 1 — Initial Ground Foraging Observation</h3>
+                <p class="meta">20 Dec 2026 · 9:09 am · Cloudy, light rain, high humidity (81%) · Low light</p>
+                <p><strong>Habitat:</strong> Wet footpath beside grass and shrubs in Deniyaya.</p>
+                <p><strong>Count &amp; Behaviour:</strong> Two birds foraging actively on the ground. In the video clip, one bird continued feeding near the scattered rice while the second moved close to the edge of the shrubs.</p>
+                <p><strong>Food noted &amp; Pattern:</strong> Rice and small items in the soil; mostly seen in the morning.</p>
             </article>
             <article class="entry">
                 <h3>Day 2</h3>
-                <p class="meta">[Date] · [Time] · [Weather] · [Temperature]</p>
+                <p class="meta">[Date] · [Time] · [Weather] · [Light]</p>
                 <p>[Observation.]</p>
             </article>
             <article class="entry">
                 <h3>Day 3</h3>
-                <p class="meta">[Date] · [Time] · [Weather] · [Temperature]</p>
+                <p class="meta">[Date] · [Time] · [Weather] · [Light]</p>
                 <p>[Observation.]</p>
             </article>
         </div>
@@ -195,45 +277,53 @@
         <h3>Summary table</h3>
         <div class="tablewrap">
             <table>
-                <caption>Table 1. [Describe what the table shows.]</caption>
-                <thead><tr><th>Date</th><th>Time</th><th>[Variable 1]</th><th>[Variable 2]</th></tr></thead>
+                <caption>Table 1. Summary of field observations recorded during the study.</caption>
+                <thead><tr><th>Date</th><th>Time</th><th>Weather / Temp</th><th>Habitat</th><th>Count</th><th>Dominant Behaviour &amp; Food</th></tr></thead>
                 <tbody>
-                <tr><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
-                <tr><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
+                <tr><td>20 Dec 2026</td><td>9:09 am</td><td>Mostly cloudy, light rain, 81% humidity, 27 °C (RealFeel 35 °C)</td><td>Wet footpath beside grass and shrubs</td><td>2</td><td>Foraging on the ground (rice, small items in the soil)</td></tr>
+                <tr><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr>
                 </tbody>
             </table>
         </div>
 
         <figure>
-            <div class="ph">Photo 1: put your own photo here</div>
-            <figcaption>Figure 1. [What the photo shows, where and when you took it.]</figcaption>
+            <img src="images/day1-doves.jpg" alt="Two spotted doves foraging on scattered rice on a wet footpath beside grass and shrubs">
+            <figcaption>Figure 1. Two spotted doves foraging on scattered rice along a wet footpath beside grass and shrubs (20 Dec 2026, 9:09 am).</figcaption>
+        </figure>
+
+        <figure>
+            <video controls width="100%" style="background:#000">
+                <source src="images/day1-doves.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <figcaption>Video 1. Short field clip showing ground foraging behaviour during light rain (20 Dec 2026, 9:09 am).</figcaption>
         </figure>
     </section>
 
     <!-- 6. DISCUSSION -->
     <section id="discussion">
         <h2>Discussion</h2>
-        <p>[Explain WHY you think you got these results. Link them to biology: time of day, temperature, food, predators. Compare with your references. Mention limits (few days, one site) and what you would do differently.]</p>
+        <p>[Explain why you got these results using avian ecology, foraging near cover/shrubs, weather/humidity/rain effects, and morning activity patterns. Compare with reliable sources and note limitations.]</p>
     </section>
 
     <!-- 7. CONCLUSION -->
     <section id="conclusion">
         <h2>Conclusion</h2>
-        <div class="callout"><p>[One short paragraph: your key finding and what it tells you about the organism.]</p></div>
+        <div class="callout"><p>[One short paragraph summarizing your key finding about spotted dove behaviour.]</p></div>
     </section>
 
     <!-- 8. REFERENCES -->
     <section id="references">
         <h2>References</h2>
         <ol class="refs">
+            <li>Cornell Lab of Ornithology. (n.d.). <em>Spotted Dove: Birds of the World / All About Birds</em>. Retrieved 20 Dec 2026, from https://ebird.org/species/spodov</li>
             <li>[Author, A. B. (Year). Title of article. <em>Journal Name</em>, volume(issue), pages. DOI]</li>
             <li>[Author, A. B. (Year). <em>Title of book</em> (edition). Publisher.]</li>
-            <li>[Organisation. (Year). Title of page. Retrieved date, from URL]</li>
         </ol>
     </section>
 </main>
 
-<footer>K.R.D.ABEYWICKRAMA   | AS20250213   | Nature Diary</footer>
+<footer>K.R.D. Abeywickrama (AS20250213) &amp; D.N. Abeygunasekara (AS20250139) | Nature Diary</footer>
 
 
 <script>
