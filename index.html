@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Nature Diary — Spotted Dove Field Observations</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
     <style>
@@ -21,7 +21,14 @@
             --serif:"Literata",Georgia,serif;
         }
         *{box-sizing:border-box}
-        html,body{margin:0;min-height:100%;background:var(--forest-deep);color:var(--white);font-family:var(--sans)}
+        html,body{
+            margin:0;
+            min-height:100%;
+            background:var(--forest-deep);
+            color:var(--white);
+            font-family:var(--sans);
+            overflow-x:clip;
+        }
         :focus-visible{outline:3px solid var(--olive-bright);outline-offset:3px}
         @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
@@ -43,14 +50,17 @@
         /* ---------- FRAMED HERO CONTAINER ---------- */
         .outer-shell{
             position:relative;z-index:1;
-            min-height:100vh;width:100%;
+            min-height:100vh;min-height:100svh;width:100%;
             display:flex;align-items:center;justify-content:center;
-            padding:clamp(.9rem, 2.6vw, 2.1rem);
+            padding:max(clamp(.9rem, 2.6vw, 2.1rem), env(safe-area-inset-top))
+                    max(clamp(.9rem, 2.6vw, 2.1rem), env(safe-area-inset-right))
+                    max(clamp(.9rem, 2.6vw, 2.1rem), env(safe-area-inset-bottom))
+                    max(clamp(.9rem, 2.6vw, 2.1rem), env(safe-area-inset-left));
         }
         .hero-frame{
             position:relative;
             width:100%;max-width:1280px;
-            min-height:min(740px, calc(100vh - 3rem));
+            min-height:min(740px, calc(100svh - 3rem));
             border:2px solid rgba(255,255,255,.86);
             border-radius:22px;
             overflow:hidden;
@@ -72,13 +82,13 @@
             background:linear-gradient(
                 180deg,
                 rgba(16,28,19,.56) 0%,
-                rgba(18,34,22,.16) 28%,
-                rgba(14,26,18,.34) 72%,
-                rgba(12,22,15,.64) 100%
+                rgba(18,34,22,.18) 28%,
+                rgba(14,26,18,.38) 72%,
+                rgba(12,22,15,.68) 100%
             );
         }
 
-        /* Left frosted-glass panel (matches the reference split) */
+        /* Left frosted-glass panel (desktop split) */
         .glass-half{
             position:absolute;top:0;left:0;bottom:0;width:52%;z-index:1;pointer-events:none;
             background:linear-gradient(
@@ -94,7 +104,7 @@
 
         /* ---------- TOP BAR ---------- */
         .topbar{
-            position:relative;z-index:6;
+            position:relative;z-index:20;
             display:flex;align-items:center;justify-content:space-between;gap:1rem;
             padding:1.25rem clamp(1.25rem, 3vw, 2.5rem);
         }
@@ -124,8 +134,9 @@
         }
         .btn-top:hover{background:var(--olive-hover);transform:translateY(-1px)}
         .burger{
-            display:none;background:rgba(20,34,24,.7);border:1px solid rgba(255,255,255,.45);
-            color:var(--white);font:600 .85rem var(--sans);padding:.42rem .8rem;border-radius:8px;cursor:pointer;
+            display:none;background:rgba(20,34,24,.72);border:1px solid rgba(255,255,255,.45);
+            color:var(--white);font:600 .85rem var(--sans);padding:.44rem .88rem;border-radius:8px;cursor:pointer;
+            backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
         }
 
         /* ---------- MAIN HERO GRID ---------- */
@@ -138,22 +149,24 @@
 
         /* Left frosted content */
         .hero-left{
+            min-width:0;
             display:flex;flex-direction:column;justify-content:center;
             padding-right:1rem;
         }
         .kicker{
             display:inline-flex;align-self:flex-start;align-items:center;gap:.45rem;
             font:700 .76rem var(--sans);letter-spacing:.08em;text-transform:uppercase;
-            color:var(--olive-bright);margin:0 0 .85rem;
+            color:var(--olive-bright);margin:0 0 .85rem;line-height:1.35;
         }
         .kicker::before{
-            content:"";width:22px;height:2px;background:var(--olive-bright);display:inline-block;
+            content:"";width:22px;height:2px;flex-shrink:0;background:var(--olive-bright);display:inline-block;
         }
         h1{
-            font:800 clamp(2.1rem, 4.3vw, 3.85rem)/1.04 var(--display);
+            font:800 clamp(2.1rem, 4.3vw, 3.85rem)/1.05 var(--display);
             letter-spacing:.04em;text-transform:uppercase;
             margin:0 0 .9rem;color:var(--white);
             text-shadow:0 4px 18px rgba(0,0,0,.35);
+            overflow-wrap:break-word;
         }
         h1 .line-two{display:block;color:var(--soft)}
         .hero-sub{
@@ -184,11 +197,11 @@
             display:inline-flex;align-items:center;gap:.65rem;
             background:none;border:none;padding:0;color:var(--white);
             font:600 .95rem var(--sans);cursor:pointer;
-            transition:color .2s, transform .2s;
+            transition:color .2s, background .2s, border-color .2s, transform .2s;
         }
         .btn-watch:hover{color:var(--olive-bright);transform:translateY(-1px)}
         .play-ring{
-            width:44px;height:44px;border-radius:50%;
+            width:44px;height:44px;flex-shrink:0;border-radius:50%;
             border:2px solid rgba(255,255,255,.88);
             background:rgba(16,28,19,.35);
             display:inline-flex;align-items:center;justify-content:center;
@@ -214,7 +227,8 @@
 
         /* ---------- RIGHT ANGLED 4-CARD COLLAGE ---------- */
         .hero-right{
-            position:relative;display:flex;align-items:center;justify-content:center;
+            position:relative;min-width:0;
+            display:flex;align-items:center;justify-content:center;
             padding-right:2.4rem;
         }
         .slice-stack{
@@ -226,7 +240,7 @@
         .slice-stack.is-switching{opacity:0;transform:translateX(12px)}
 
         .slice{
-            position:relative;height:255px;border-radius:8px;overflow:hidden;
+            position:relative;min-width:0;height:255px;border-radius:8px;overflow:hidden;
             border:1px solid rgba(255,255,255,.55);
             box-shadow:0 16px 32px rgba(0,0,0,.42);
             transform:rotateY(-18deg) skewY(-2deg);
@@ -260,7 +274,7 @@
             display:block;font-size:.82rem;font-weight:700;line-height:1.25;color:var(--white);
         }
 
-        /* Metric / Weather slice variant (no missing photo icons) */
+        /* Metric / Weather slice variant */
         .slice.is-metric{
             display:flex;flex-direction:column;justify-content:flex-end;
             padding:.85rem .65rem;
@@ -274,14 +288,20 @@
             background:linear-gradient(165deg, rgba(64,88,20,.90) 0%, rgba(22,42,26,.92) 100%);
         }
         .slice.is-metric .metric-big{
-            font:800 1.55rem/1.05 var(--display);color:var(--white);margin-bottom:.25rem;
+            font:800 clamp(1.18rem, 1.8vw, 1.55rem)/1.08 var(--display);
+            color:var(--white);margin-bottom:.25rem;
+            overflow-wrap:break-word;
         }
         .slice.is-metric .metric-note{
-            font:500 .7rem/1.35 var(--sans);color:rgba(255,255,255,.86);margin-bottom:.45rem;
+            font:500 .7rem/1.35 var(--sans);color:rgba(255,255,255,.88);margin-bottom:.45rem;
         }
-        .slice.is-metric .slice-info{position:static;padding:0;border-top:1px solid rgba(255,255,255,.22);padding-top:.45rem}
+        .slice.is-metric .slice-info{
+            position:static;padding:0;border-top:1px solid rgba(255,255,255,.22);padding-top:.45rem;
+        }
 
-        /* ---------- DIAMOND VERTICAL PAGER & ARROWS ---------- */
+        /* ---------- PAGER BAR (desktop: absolute; mobile/tablet: single clean row) ---------- */
+        .pager-bar{position:static}
+
         .diamond-pager{
             position:absolute;right:1.3rem;top:50%;transform:translateY(-50%);
             z-index:5;display:flex;flex-direction:column;align-items:center;gap:14px;
@@ -323,17 +343,18 @@
         }
         .video-modal[hidden]{display:none}
         .modal-box{
-            position:relative;width:100%;max-width:860px;
+            position:relative;width:100%;max-width:860px;max-height:92vh;overflow-y:auto;
             background:#0F1C13;border:1px solid rgba(255,255,255,.22);
             border-radius:16px;padding:1rem 1rem 1.1rem;
             box-shadow:0 28px 70px rgba(0,0,0,.6);
         }
         .modal-head{
-            display:flex;align-items:center;justify-content:space-between;gap:1rem;
+            display:flex;align-items:center;justify-content:space-between;gap:.75rem;
             margin-bottom:.75rem;padding:0 .15rem;
         }
-        .modal-title{margin:0;font:700 .98rem var(--sans);color:var(--white)}
+        .modal-title{margin:0;font:700 .98rem/1.3 var(--sans);color:var(--white)}
         .modal-close{
+            flex-shrink:0;
             background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
             color:var(--white);width:34px;height:34px;border-radius:50%;
             font:700 1.15rem/1 var(--sans);cursor:pointer;
@@ -353,41 +374,129 @@
         }
         .video-fallback.is-visible{display:block}
 
-        /* ---------- RESPONSIVE ---------- */
+        /* ---------- TABLET & MOBILE (<= 960px) ---------- */
         @media(max-width:960px){
+            .hero-frame{min-height:auto}
             .glass-half{display:none}
-            .hero-grid{grid-template-columns:1fr;padding:1rem 1.35rem 4.2rem;gap:1.6rem}
+            .hero-grid{
+                grid-template-columns:1fr;
+                align-items:start;
+                padding:.5rem 1.35rem 1.1rem;
+                gap:1.35rem;
+            }
             .hero-left{
-                background:rgba(16,30,20,.64);
+                background:rgba(16,30,20,.72);
                 backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-                border:1px solid rgba(255,255,255,.16);
-                border-radius:16px;padding:1.4rem 1.25rem;
+                border:1px solid rgba(255,255,255,.18);
+                border-radius:16px;
+                padding:1.45rem 1.3rem;
             }
             .hero-right{padding-right:0}
-            .slice-stack{grid-template-columns:repeat(2, minmax(0, 1fr));max-width:560px;gap:.75rem}
-            .slice{height:200px;transform:none}
-            .slice:nth-child(n){margin-top:0}
-            .slice:hover{transform:translateY(-4px)}
-            .diamond-pager{
-                position:static;transform:none;flex-direction:row;justify-content:center;
-                margin-top:1rem;padding-bottom:.2rem;
+            .slice-stack{
+                grid-template-columns:repeat(2, minmax(0, 1fr));
+                max-width:560px;gap:.75rem;
             }
-            .diamond-pager::before,.diamond-pager::after{width:28px;height:1px}
-            .arrow-controls{bottom:.95rem;right:1.25rem}
+            .slice{
+                height:auto;aspect-ratio:4 / 5;min-height:172px;max-height:228px;
+                transform:none;
+            }
+            .slice:nth-child(n){margin-top:0}
+            .slice:hover{transform:translateY(-3px)}
+            .slice.is-metric .metric-big{font-size:clamp(1.2rem, 3.6vw, 1.55rem)}
+
+            /* Clean single-row footer bar with zero overlap */
+            .pager-bar{
+                position:relative;z-index:5;
+                display:flex;align-items:center;justify-content:space-between;gap:1rem;
+                padding:.25rem 1.35rem 1.25rem;
+                width:100%;max-width:584px;margin:0 auto;
+            }
+            .diamond-pager{
+                position:static;transform:none;
+                flex-direction:row;align-items:center;gap:13px;
+            }
+            .diamond-pager::before,.diamond-pager::after{width:24px;height:1px}
+            .arrow-controls{position:static;flex-shrink:0}
         }
+
+        /* ---------- PHONES (<= 740px) ---------- */
         @media(max-width:740px){
+            .outer-shell{
+                padding:max(.65rem, env(safe-area-inset-top))
+                        max(.65rem, env(safe-area-inset-right))
+                        max(.65rem, env(safe-area-inset-bottom))
+                        max(.65rem, env(safe-area-inset-left));
+                align-items:flex-start;
+            }
+            .hero-frame{
+                border-width:1.5px;border-radius:16px;
+            }
+            .topbar{padding:.9rem 1rem}
+            .logo{font-size:1.14rem}
             .burger{display:block}
             .nav-links{
-                display:none;position:absolute;top:100%;left:1rem;right:1rem;
+                display:none;position:absolute;top:calc(100% - .1rem);left:.75rem;right:.75rem;z-index:30;
                 flex-direction:column;align-items:stretch;gap:.2rem;
-                background:rgba(18,32,22,.96);border:1px solid rgba(255,255,255,.2);
-                border-radius:12px;padding:.6rem;box-shadow:0 16px 32px rgba(0,0,0,.45);
+                background:rgba(16,30,20,.96);
+                backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+                border:1px solid rgba(255,255,255,.22);
+                border-radius:12px;padding:.55rem;
+                box-shadow:0 16px 32px rgba(0,0,0,.48);
             }
             .nav-links.open{display:flex}
-            .nav-links a{padding:.58rem .85rem}
+            .nav-links a{padding:.68rem .9rem;font-size:.95rem}
             .btn-top{display:none}
-            .hero-actions{margin-bottom:1.4rem}
-            .btn-primary{width:100%}
+
+            .hero-grid{padding:.25rem .85rem .9rem;gap:1.15rem}
+            .hero-left{padding:1.25rem 1.05rem;border-radius:14px}
+            .kicker{font-size:.7rem;margin-bottom:.65rem;letter-spacing:.07em}
+            .kicker::before{width:16px}
+            h1{font-size:clamp(1.7rem, 7.6vw, 2.55rem);margin-bottom:.7rem;letter-spacing:.03em}
+            .hero-sub{font-size:.93rem;line-height:1.55;margin-bottom:.4rem}
+            .slide-caption{font-size:.8rem;margin-bottom:1.15rem;min-height:0}
+
+            .hero-actions{
+                flex-direction:column;align-items:stretch;gap:.65rem;
+                margin-bottom:1.15rem;
+            }
+            .btn-primary{width:100%;padding:.84rem 1.1rem;font-size:.94rem}
+            .btn-watch{
+                width:100%;justify-content:center;
+                background:rgba(255,255,255,.10);
+                border:1px solid rgba(255,255,255,.32);
+                border-radius:10px;padding:.6rem 1rem;font-size:.92rem;
+            }
+            .btn-watch:hover{background:rgba(255,255,255,.18);transform:none}
+            .play-ring{width:32px;height:32px;border-width:1.5px}
+            .play-tri{border-top-width:5px;border-bottom-width:5px;border-left-width:9px}
+
+            .identity{font-size:.76rem;padding-top:.8rem;line-height:1.5}
+
+            .slice-stack{gap:.6rem}
+            .slice{min-height:164px;max-height:208px}
+            .slice-info{padding:.55rem .5rem}
+            .slice-tag{font-size:.6rem}
+            .slice-val{font-size:.78rem}
+            .slice.is-metric{padding:.7rem .58rem}
+            .slice.is-metric .metric-big{font-size:clamp(1.12rem, 5.2vw, 1.42rem)}
+            .slice.is-metric .metric-note{font-size:.68rem;line-height:1.3}
+
+            .pager-bar{padding:.2rem .85rem 1.05rem}
+            .diamond-pager::before,.diamond-pager::after{width:16px}
+            .arrow-btn{width:40px;height:40px;font-size:1.15rem}
+
+            .video-modal{padding:.65rem}
+            .modal-box{padding:.75rem;border-radius:14px}
+            .modal-title{font-size:.86rem}
+        }
+
+        /* ---------- EXTRA-SMALL PHONES (<= 380px) ---------- */
+        @media(max-width:380px){
+            .hero-left{padding:1.1rem .92rem}
+            h1{font-size:1.58rem}
+            .slice{min-height:152px}
+            .slice.is-metric .metric-big{font-size:1.08rem}
+            .diamond-pager::before,.diamond-pager::after{display:none}
         }
     </style>
 </head>
@@ -404,7 +513,7 @@
         <div class="frame-bg" aria-hidden="true">
             <img src="images/pigeons-hero.jpg" alt="">
         </div>
-        <!-- Left frosted-glass panel -->
+        <!-- Left frosted-glass panel (desktop) -->
         <div class="glass-half" aria-hidden="true"></div>
 
         <!-- Top Navigation -->
@@ -412,7 +521,7 @@
             <a class="logo" href="index.html"><span>Nature</span>Diary</a>
 
             <div class="nav-wrap">
-                <button class="burger" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+                <button class="burger" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
                 <ul class="nav-links" id="navLinks">
                     <li><a href="index.html" class="is-current">Home</a></li>
                     <li><a href="diary.html#intro">Intro</a></li>
@@ -451,13 +560,13 @@
             </section>
         </main>
 
-        <!-- Working vertical diamond indicators -->
-        <div class="diamond-pager" id="diamondPager" role="tablist" aria-label="Preview slides"></div>
-
-        <!-- Working prev / next arrows -->
-        <div class="arrow-controls">
-            <button class="arrow-btn" id="prevSlide" type="button" aria-label="Previous preview slide">&lsaquo;</button>
-            <button class="arrow-btn next" id="nextSlide" type="button" aria-label="Next preview slide">&rsaquo;</button>
+        <!-- Working slide indicators & arrows (grouped for clean mobile layout) -->
+        <div class="pager-bar">
+            <div class="diamond-pager" id="diamondPager" role="tablist" aria-label="Preview slides"></div>
+            <div class="arrow-controls">
+                <button class="arrow-btn" id="prevSlide" type="button" aria-label="Previous preview slide">&lsaquo;</button>
+                <button class="arrow-btn next" id="nextSlide" type="button" aria-label="Next preview slide">&rsaquo;</button>
+            </div>
         </div>
     </div>
 </div>
@@ -483,15 +592,22 @@
 
 <script>
     /* Mobile menu */
-    var burger = document.querySelector(".burger");
+    var burger = document.getElementById("menuBtn");
     var navLinks = document.getElementById("navLinks");
-    burger.addEventListener("click", function () {
+    function closeMenu() {
+        navLinks.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+    }
+    burger.addEventListener("click", function (e) {
+        e.stopPropagation();
         var open = navLinks.classList.toggle("open");
         burger.setAttribute("aria-expanded", open);
     });
-    navLinks.addEventListener("click", function () {
-        navLinks.classList.remove("open");
-        burger.setAttribute("aria-expanded", "false");
+    navLinks.addEventListener("click", closeMenu);
+    document.addEventListener("click", function (e) {
+        if (navLinks.classList.contains("open") && !navLinks.contains(e.target) && e.target !== burger) {
+            closeMenu();
+        }
     });
 
     /* Real project preview slides (swap/add Day 2-5 image slices once saved in images/) */
@@ -642,7 +758,10 @@
         if (e.target === modal) closeModal();
     });
     document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && !modal.hidden) closeModal();
+        if (e.key === "Escape") {
+            if (!modal.hidden) closeModal();
+            else if (navLinks.classList.contains("open")) closeMenu();
+        }
         else if (modal.hidden && e.key === "ArrowLeft") goToSlide(current - 1);
         else if (modal.hidden && e.key === "ArrowRight") goToSlide(current + 1);
     });
