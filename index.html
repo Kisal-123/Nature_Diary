@@ -260,11 +260,12 @@
         }
         .slice-shade{
             position:absolute;inset:0;
-            background:linear-gradient(180deg, rgba(12,24,16,.15) 0%, rgba(12,24,16,.18) 45%, rgba(10,20,14,.88) 100%);
+            background:linear-gradient(180deg, rgba(10,20,14,.10) 0%, rgba(10,20,14,.12) 48%, rgba(8,18,12,.92) 100%);
         }
         .slice-info{
             position:absolute;left:0;right:0;bottom:0;padding:.65rem .55rem;
             text-align:left;font-family:var(--sans);z-index:2;
+            text-shadow:0 1px 4px rgba(0,0,0,.65);
         }
         .slice-tag{
             display:block;font-size:.63rem;font-weight:700;letter-spacing:.06em;
@@ -297,6 +298,7 @@
         }
         .slice.is-metric .slice-info{
             position:static;padding:0;border-top:1px solid rgba(255,255,255,.22);padding-top:.45rem;
+            text-shadow:none;
         }
 
         /* ---------- PAGER BAR (desktop: absolute; mobile/tablet: single clean row) ---------- */
@@ -502,7 +504,7 @@
 </head>
 <body>
 
-<!-- Soft outer atmospheric backdrop (swap src with a wide Deniyaya hill/garden photo anytime) -->
+<!-- Soft outer atmospheric backdrop -->
 <div class="page-bg" aria-hidden="true">
     <img src="images/pigeons-hero.jpg" alt="">
 </div>
@@ -560,7 +562,7 @@
             </section>
         </main>
 
-        <!-- Working slide indicators & arrows (grouped for clean mobile layout) -->
+        <!-- Working slide indicators & arrows -->
         <div class="pager-bar">
             <div class="diamond-pager" id="diamondPager" role="tablist" aria-label="Preview slides"></div>
             <div class="arrow-controls">
@@ -610,33 +612,42 @@
         }
     });
 
-    /* Real project preview slides (swap/add Day 2-5 image slices once saved in images/) */
+    /* Preview slides */
     var slides = [
         {
-            caption: "01 / 03 — Day 1 highlights: 2 birds at 9:09 am vs. 9 birds at 2:45 pm",
+            caption: "01 / 04 — Spotted dove gallery (Spilopelia chinensis): key field markings",
             cards: [
-                { type: "img", src: "images/day1-doves.jpg", alt: "Two spotted doves foraging on wet footpath", tag: "Day 1 AM", val: "9:09 am · 2 Birds" },
-                { type: "img", src: "images/day1-eve.jpg", alt: "Flock feeding around raised tray and wet garden path", tag: "Day 1 PM", val: "2:45 pm · 9 Birds" },
+                { type: "img", src: "images/dove-flight.png", pos: "52% 45%", alt: "Spotted dove in mid-flight with spread wings and white-tipped tail" },
+                { type: "img", src: "images/dove-tail.jpg", pos: "48% 38%", alt: "Spotted dove perched on a branch fanning its tail feathers" },
+                { type: "img", src: "images/dove-perched.jpg", pos: "42% 45%", alt: "Spotted dove perched in side profile on a mossy branch" },
+                { type: "img", src: "images/dove-closeup.jpg", pos: "52% 38%", alt: "Close-up portrait of a spotted dove showing its spotted neck collar"}
+            ]
+        },
+        {
+            caption: "02 / 04 — Day 1 highlights: 2 birds at 9:09 am vs. 9 birds at 2:45 pm",
+            cards: [
+                { type: "img", src: "images/day1-doves.jpg", pos: "center center", alt: "Two spotted doves foraging on wet footpath", tag: "Day 1 AM", val: "9:09 am · 2 Birds" },
+                { type: "img", src: "images/day1-eve.jpg", pos: "center center", alt: "Flock feeding around raised tray and wet garden path", tag: "Day 1 PM", val: "2:45 pm · 9 Birds" },
                 { type: "metric", tone: "", big: "27°C", note: "Cloudy, light rain · 81% hum. · 1013 mbar", tag: "AM Weather", val: "AQI 126.1" },
                 { type: "metric", tone: "is-storm", big: "87%", note: "Storm chance · 83% hum. · 1010 mbar", tag: "PM Weather", val: "AQI 133.6" }
             ]
         },
         {
-            caption: "02 / 03 — 5-day paired Morning vs. Afternoon/Evening protocol",
+            caption: "03 / 04 — Completed 8-day paired study: 15 recorded watches, 1 skipped",
             cards: [
-                { type: "metric", tone: "is-olive", big: "5 Days", note: "10 paired sessions (15 min each)", tag: "Design", val: "AM vs. PM" },
-                { type: "metric", tone: "", big: "Tray", note: "Raised branch tray + ground rice patch", tag: "Habitat", val: "Garden Path" },
-                { type: "metric", tone: "is-storm", big: "10 min", note: "Chases, pecks & early departures", tag: "Tally", val: "Competition" },
-                { type: "img", src: "images/day1-eve.jpg", alt: "Raised tray and ground flock check", tag: "ID Check", val: "1 Reddish Bird" }
+                { type: "metric", tone: "is-olive", big: "8 Days", note: "15 recorded sessions · 1 skipped (Day 5 PM)", tag: "Design", val: "AM vs. PM" },
+                { type: "metric", tone: "", big: "2.5 / 6.6", note: "AM mean vs. PM mean (2.6× higher PM)", tag: "Averages", val: "66 Sightings" },
+                { type: "metric", tone: "is-storm", big: "11 Birds", note: "Peak flock count · Day 8 PM (dry path)", tag: "Peak", val: "Day 8 · 3:20 pm" },
+                { type: "img", src: "images/day1-eve.jpg", pos: "center center", alt: "Raised tray and ground flock check", tag: "Tray & Path", val: "10-min Tally" }
             ]
         },
         {
-            caption: "03 / 03 — Deniyaya 5-day rain outlook (plan shelter for storm watches)",
+            caption: "04 / 04 — Key Deniyaya weather shifts logged across Days 2–8",
             cards: [
-                { type: "metric", tone: "is-storm", big: "98%", note: "Mon 21 Dec · Thunderstorms", tag: "Day 2", val: "23° / 27°C" },
-                { type: "metric", tone: "", big: "80%", note: "Tue 22 Dec · Cloudy w/ t-storms", tag: "Day 3", val: "22° / 30°C" },
-                { type: "metric", tone: "is-storm", big: "94%", note: "Wed 23 Dec · Cloudy w/ showers", tag: "Day 4", val: "24° / 32°C" },
-                { type: "metric", tone: "is-olive", big: "68–93%", note: "Thu 68% t-storms · Fri 93% showers", tag: "Days 5+", val: "Wet Week" }
+                { type: "metric", tone: "is-storm", big: "100%", note: "Day 2 PM storm risk · 29°C · 10 doves", tag: "Day 2 PM", val: "21 Chases" },
+                { type: "metric", tone: "", big: "0 Birds", note: "Heavy rain suppressed both Day 4 watches", tag: "Day 4", val: "Rain Day" },
+                { type: "metric", tone: "is-storm", big: "14.3", note: "Precip · 91% hum. · 97% storm · 2 doves", tag: "Day 7 PM", val: "Heavy Rain" },
+                { type: "metric", tone: "is-olive", big: "0.0", note: "Precip · 29°C · Dry sunlit path · 11 birds", tag: "Day 8 PM", val: "AQI 55.8" }
             ]
         }
     ];
@@ -669,6 +680,7 @@
                 var img = document.createElement("img");
                 img.src = c.src;
                 img.alt = c.alt;
+                img.style.objectPosition = c.pos || "center center";
                 var shade = document.createElement("div");
                 shade.className = "slice-shade";
                 var info = document.createElement("div");
